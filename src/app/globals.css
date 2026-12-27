@@ -1,0 +1,1006 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Onest:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  --paper: #eef3f4;
+  --ink: #0b1026;
+  --ink-soft: #4b5575;
+  --teal: #0a7a8c;
+  --yellow: #ffd43b;
+  --rule: #0b102624;
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --body: "Onest", system-ui, sans-serif;
+  --gutter: clamp(16px, 5vw, 72px);
+  --max: 1280px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --cut: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  --cut-lg: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+html.lenis {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.cond {
+  font-family: var(--display);
+  font-variation-settings: "wdth" 75, "opsz" 96;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  font-weight: 800;
+  line-height: 0.86;
+}
+
+/* Navbar (exact rinlayheang.me glass capsule that splits on scroll) */
+.rin-nav {
+  --glass: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(238, 243, 244, 0.86));
+  --glass-border: rgba(255, 255, 255, 0.95);
+  --glass-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(255, 255, 255, 0.55), 0 12px 32px -12px rgba(11, 16, 38, 0.22);
+  z-index: 100;
+  max-width: calc(100% - 32px);
+  color: var(--ink);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  width: fit-content;
+  transition: transform 0.45s var(--ease), width 0.6s var(--ease), gap 0.6s var(--ease), background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+  border-radius: 999px;
+  display: grid;
+  grid-template-columns: auto auto auto;
+  align-items: stretch;
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translate(-50%);
+}
+
+.rin-nav.is-scrolled {
+  width: calc(min(100%, var(--max)) - 2 * var(--gutter));
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: transparent;
+  border-color: transparent;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+}
+
+.rin-nav-brand,
+.rin-nav > nav,
+.rin-nav-end {
+  transition: padding 0.6s var(--ease), background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  align-items: center;
+  display: flex;
+}
+
+.rin-nav > nav,
+.rin-nav-end {
+  padding: 5px;
+}
+
+.rin-nav-end {
+  justify-content: flex-end;
+}
+
+.rin-nav.is-scrolled .rin-nav-brand,
+.rin-nav.is-scrolled > nav,
+.rin-nav.is-scrolled .rin-nav-end {
+  background: var(--glass);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+}
+
+.rin-nav.is-scrolled .rin-nav-brand {
+  justify-self: start;
+  padding: 0 24px;
+}
+
+.rin-nav.is-scrolled .rin-nav-end {
+  justify-self: end;
+}
+
+.rin-nav-brand {
+  font: 800 19px/1 var(--display);
+  font-variation-settings: "wdth" 75, "opsz" 48;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  padding: 0 8px 0 20px;
+  text-decoration: none;
+}
+
+.rin-nav-links {
+  align-items: center;
+  gap: 2px;
+  font-size: 14px;
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rin-nav-links a {
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 8px 14px;
+  text-decoration: none;
+  transition: background-color 0.2s;
+  display: block;
+}
+
+.rin-nav-links a:hover {
+  background: #0b102612;
+}
+
+.rin-nav-cta {
+  white-space: nowrap;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 999px;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s;
+  display: inline-flex;
+}
+
+.rin-nav-cta:hover {
+  background: #222a4d;
+}
+
+/* Exact Hero stage proportions */
+.rin-hero {
+  background: var(--paper);
+  height: 100svh;
+  min-height: 680px;
+  color: var(--ink);
+  position: relative;
+  overflow: hidden;
+}
+
+.rin-hero-contours {
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+.rin-hero-contours path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.07;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.rin-hero-intro {
+  z-index: 3;
+  left: var(--gutter);
+  position: absolute;
+  top: 50%;
+  transform: translateY(-42%);
+}
+
+.rin-hero-name {
+  font-family: var(--display);
+  font-variation-settings: "wdth" 75, "opsz" 96;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  font-size: clamp(44px, 5.8vw, 92px);
+  font-weight: 800;
+  line-height: 0.86;
+  margin: 0;
+}
+
+.rin-hero-name span {
+  display: block;
+}
+
+.rin-hero-meta {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  gap: 8px;
+  margin-top: 32px;
+  font-size: 13px;
+  display: grid;
+  list-style: none;
+  padding: 0;
+}
+
+.rin-hero-meta li {
+  align-items: center;
+  gap: 10px;
+  display: flex;
+}
+
+.rin-hero-stage {
+  z-index: 1;
+  position: absolute;
+  inset: 0;
+}
+
+.rin-hero-portrait {
+  aspect-ratio: 1 / 1;
+  height: calc(100% - 48px);
+  max-width: 92vw;
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translate(-50%);
+  cursor: default;
+  touch-action: none;
+  user-select: none;
+  filter: drop-shadow(14px 10px 20px rgba(11, 16, 38, 0.2));
+}
+
+.rin-hero-panels {
+  z-index: 3;
+  right: var(--gutter);
+  gap: 14px;
+  width: 236px;
+  display: grid;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.rin-hud {
+  --c: var(--ink);
+  --b: 10px;
+  color: inherit;
+  background:
+    linear-gradient(var(--c), var(--c)) left top / var(--b) 1px,
+    linear-gradient(var(--c), var(--c)) left top / 1px var(--b),
+    linear-gradient(var(--c), var(--c)) right top / var(--b) 1px,
+    linear-gradient(var(--c), var(--c)) right top / 1px var(--b),
+    linear-gradient(var(--c), var(--c)) left bottom / var(--b) 1px,
+    linear-gradient(var(--c), var(--c)) left bottom / 1px var(--b),
+    linear-gradient(var(--c), var(--c)) right bottom / var(--b) 1px,
+    linear-gradient(var(--c), var(--c)) right bottom / 1px var(--b),
+    color-mix(in srgb, var(--paper) 78%, transparent);
+  background-repeat: no-repeat;
+  transition: background-size 0.35s var(--ease);
+  padding: 14px 16px;
+  text-decoration: none;
+  display: block;
+  position: relative;
+}
+
+.rin-hud:hover {
+  --c: var(--teal);
+  --b: 22px;
+}
+
+.rin-hud-label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.rin-hud-title {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.rin-hud-sub {
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.rin-hud-stats {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+  display: grid;
+}
+
+.rin-hud-stats dt {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  font-size: 10px;
+}
+
+.rin-hud-stats dd {
+  font: 800 34px/1 var(--display);
+  font-variation-settings: "wdth" 75, "opsz" 48;
+  margin-top: 4px;
+}
+
+.rin-hero-bar {
+  z-index: 3;
+  left: var(--gutter);
+  right: var(--gutter);
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  display: grid;
+  position: absolute;
+  bottom: 28px;
+}
+
+.rin-cut-btn {
+  border: 1px solid var(--teal);
+  color: var(--teal);
+  background: color-mix(in srgb, var(--paper) 85%, transparent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  clip-path: var(--cut);
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.rin-cut-btn:hover {
+  background: var(--teal);
+  color: var(--paper);
+}
+
+/* Sections (exact rinlayheang.me rhythm) */
+.rin-section {
+  isolation: isolate;
+  max-width: var(--max);
+  padding: clamp(80px, 10vw, 130px) var(--gutter) 0;
+  margin: 0 auto;
+  position: relative;
+}
+
+.rin-section-end {
+  padding-bottom: clamp(96px, 11vw, 148px);
+}
+
+.rin-sec-head {
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: clamp(32px, 4vw, 48px);
+  display: flex;
+}
+
+.rin-sec-title {
+  font-size: clamp(56px, 8vw, 120px);
+}
+
+.rin-sec-sub {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.rin-tone {
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax);
+  padding-bottom: clamp(80px, 10vw, 130px);
+}
+
+.rin-tone-ink {
+  --paper: #0b1026;
+  --ink: #eef3f4;
+  --ink-soft: #aab3cf;
+  --teal: #ffd43b;
+  --rule: #eef3f433;
+}
+
+.rin-cut-media {
+  clip-path: var(--cut-lg);
+}
+
+.rin-hud-card {
+  --c: var(--ink);
+  --b: 10px;
+  background:
+    linear-gradient(var(--c), var(--c)) left top / var(--b) 1px,
+    linear-gradient(var(--c), var(--c)) left top / 1px var(--b),
+    linear-gradient(var(--c), var(--c)) right top / var(--b) 1px,
+    linear-gradient(var(--c), var(--c)) right top / 1px var(--b),
+    linear-gradient(var(--c), var(--c)) left bottom / var(--b) 1px,
+    linear-gradient(var(--c), var(--c)) left bottom / 1px var(--b),
+    linear-gradient(var(--c), var(--c)) right bottom / var(--b) 1px,
+    linear-gradient(var(--c), var(--c)) right bottom / 1px var(--b),
+    color-mix(in srgb, var(--paper) 78%, transparent);
+  background-repeat: no-repeat;
+  transition: background-size 0.35s var(--ease);
+  padding: 20px 22px;
+  position: relative;
+}
+
+.rin-hud-card:hover {
+  --c: var(--teal);
+  --b: 22px;
+}
+
+.rin-badge-yellow {
+  background: var(--yellow);
+  color: var(--ink);
+  clip-path: var(--cut);
+  font: 800 18px/1 var(--display);
+  font-variation-settings: "wdth" 75, "opsz" 96;
+  text-transform: uppercase;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px 9px 12px;
+  display: inline-flex;
+  box-shadow: 0 10px 24px -10px #0b102680;
+}
+
+.rin-burn {
+  position: relative;
+  overflow: hidden;
+}
+
+.rin-burn::after {
+  content: "";
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: linear-gradient(90deg, transparent, #ffd43b00 20%, #ffd43be6 50%, #ffd43b00 80%, transparent);
+  width: 70px;
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: -90px;
+  transform: skew(-14deg);
+}
+
+.rin-burn:hover::after {
+  animation: rinBurn 0.9s var(--ease) forwards;
+}
+
+@keyframes rinBurn {
+  to {
+    left: 110%;
+  }
+}
+
+/* Real 3D Rapier Lanyard Card (from fattahmaulana/3D_CARD) */
+.lanyard-3d-anchor {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(44vw, 520px);
+  height: 100%;
+  z-index: 4;
+  pointer-events: auto;
+  filter: drop-shadow(0 18px 28px rgba(11, 16, 38, 0.22));
+}
+
+.lanyard-flip-btn {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 84px;
+  z-index: 10;
+  border: 1px solid rgba(11, 16, 38, 0.25);
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--ink);
+  backdrop-filter: blur(8px);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.lanyard-flip-btn:hover {
+  background: var(--ink);
+  color: #eef3f4;
+  border-color: var(--ink);
+}
+
+@media (max-width: 1024px) {
+  .lanyard-3d-anchor {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    height: 480px;
+    margin: 0 auto;
+  }
+}
+
+/* Interactive Hanging Lanyard ID Card (right side of Hero) */
+.lanyard-anchor {
+  position: absolute;
+  top: -12px;
+  right: clamp(20px, 5vw, 72px);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.lanyard-assembly {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.lanyard-assembly.is-dragging {
+  cursor: grabbing;
+}
+
+.lanyard-strap {
+  position: relative;
+  width: 34px;
+  height: 158px;
+  transform-origin: 50% 0%;
+  background: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.045) 0px,
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(90deg, #070b1a 0%, #141d3f 35%, #0b1026 70%, #070b1a 100%);
+  box-shadow: 0 6px 16px rgba(11, 16, 38, 0.24);
+}
+
+.lanyard-strap-stitch {
+  position: absolute;
+  inset: 0 4px;
+  border-left: 1px dashed rgba(238, 243, 244, 0.22);
+  border-right: 1px dashed rgba(238, 243, 244, 0.22);
+}
+
+.lanyard-crimp {
+  position: relative;
+  z-index: 4;
+  width: 40px;
+  height: 11px;
+  margin-top: -2px;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    #64748b 0%,
+    #e2e8f0 22%,
+    #f8fafc 48%,
+    #94a3b8 76%,
+    #475569 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 2px 5px rgba(11, 16, 38, 0.28);
+}
+
+.lanyard-clasp {
+  width: 46px;
+  height: 52px;
+  margin-top: -2px;
+  margin-bottom: -18px;
+  position: relative;
+  z-index: 5;
+  filter: drop-shadow(0 4px 6px rgba(11, 16, 38, 0.26));
+}
+
+.lanyard-flip-stage {
+  position: relative;
+  width: 236px;
+  perspective: 1400px;
+  z-index: 2;
+}
+
+.lanyard-flipper {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.78s cubic-bezier(0.34, 1.32, 0.64, 1);
+  will-change: transform;
+}
+
+.lanyard-flipper.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.lanyard-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.lanyard-sleeve {
+  position: relative;
+  width: 236px;
+  padding: 28px 12px 12px;
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(238, 243, 244, 0.68) 55%,
+    rgba(255, 255, 255, 0.82) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 24px 48px -18px rgba(11, 16, 38, 0.28),
+    0 4px 12px rgba(11, 16, 38, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 0 0 1px rgba(11, 16, 38, 0.07);
+  overflow: hidden;
+}
+
+.lanyard-sleeve.lanyard-face-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+.lanyard-slot {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 46px;
+  height: 11px;
+  border-radius: 999px;
+  background: rgba(11, 16, 38, 0.12);
+  box-shadow:
+    inset 0 1px 2px rgba(11, 16, 38, 0.22),
+    0 1px 0 rgba(255, 255, 255, 0.9);
+  z-index: 3;
+}
+
+.lanyard-gloss {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  border-radius: 16px;
+  background: linear-gradient(
+    122deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.06) 36%,
+    transparent 38%,
+    transparent 64%,
+    rgba(255, 255, 255, 0.22) 66%,
+    transparent 85%
+  );
+}
+
+.lanyard-card {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid rgba(11, 16, 38, 0.14);
+  padding: 14px 14px 12px;
+  color: var(--ink);
+  box-shadow: 0 2px 6px rgba(11, 16, 38, 0.05);
+}
+
+.lanyard-card-back {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  background: #181d27;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 14px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.lanyard-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.lanyard-card-title {
+  font-size: 27px;
+  line-height: 0.9;
+  color: var(--ink);
+  margin: 0;
+}
+
+.lanyard-card-year {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--teal);
+  padding-top: 2px;
+}
+
+.lanyard-card-role {
+  margin-top: 9px;
+  padding-top: 6px;
+  border-top: 1px solid var(--ink);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.lanyard-card-photo {
+  margin: 10px auto 11px;
+  width: 96px;
+  height: 96px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #eef3f4 0%, #dbe5e8 100%);
+  border: 1px solid rgba(11, 16, 38, 0.1);
+}
+
+.lanyard-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.lanyard-card-info {
+  margin: 0;
+  display: grid;
+  gap: 4.5px;
+  font-size: 8.5px;
+  line-height: 1.25;
+}
+
+.lanyard-card-info > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(11, 16, 38, 0.09);
+}
+
+.lanyard-card-info dt {
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+
+.lanyard-card-info dd {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Responsive Hero & Global Layout */
+@media (max-width: 1024px) {
+  .rin-hero {
+    height: auto;
+    min-height: 100svh;
+    padding: 96px var(--gutter) 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 24px;
+  }
+
+  .rin-hero-intro,
+  .rin-hero-panels,
+  .rin-hero-bar,
+  .rin-hero-stage,
+  .rin-hero-portrait {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: none;
+    width: 100%;
+  }
+
+  .rin-hero-intro {
+    order: 1;
+  }
+
+  .rin-hero-stage,
+  .rin-hero-switch {
+    display: none;
+  }
+
+  .rin-hero-bar {
+    order: 3;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+  }
+
+  .lanyard-anchor {
+    position: absolute;
+    top: -10px;
+    right: clamp(16px, 5vw, 48px);
+    z-index: 4;
+    display: flex;
+    justify-content: flex-end;
+    width: auto;
+    padding: 0;
+    margin: 0;
+    transform-origin: top right;
+    transform: scale(0.9);
+  }
+
+  .lanyard-strap {
+    height: 120px;
+  }
+
+  .rin-hero-panels {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 16px;
+  }
+
+  .rin-nav,
+  .rin-nav.is-scrolled {
+    width: calc(100% - 28px);
+    max-width: 520px;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .rin-nav > nav,
+  .rin-nav-cta {
+    display: none !important;
+  }
+
+  .rin-nav-brand,
+  .rin-nav.is-scrolled .rin-nav-brand {
+    justify-self: start;
+    padding: 0 18px;
+    height: 44px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
+  }
+
+  .rin-nav-end,
+  .rin-nav.is-scrolled .rin-nav-end {
+    justify-self: end;
+    padding: 4px;
+    height: 44px;
+    width: 44px;
+    justify-content: center;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
+  }
+
+  .rin-sec-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .rin-sec-title {
+    font-size: clamp(44px, 12vw, 72px);
+  }
+
+  .rin-section {
+    padding: 64px var(--gutter) 0;
+  }
+
+  .rin-section-end {
+    padding-bottom: 72px;
+  }
+
+  .rin-tone {
+    padding-bottom: 64px;
+  }
+
+  .rin-hud-card {
+    padding: 16px 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .rin-hero {
+    min-height: 100svh;
+    padding: 556px var(--gutter) 44px;
+    gap: 18px;
+  }
+
+  .lanyard-anchor {
+    top: -12px;
+    left: 50%;
+    right: auto;
+    transform-origin: top center;
+    transform: translateX(-50%) scale(0.95);
+    z-index: 4;
+  }
+
+  .rin-hero-name {
+    font-size: clamp(42px, 12.5vw, 58px);
+  }
+
+  .rin-hero-meta {
+    margin-top: 20px;
+    font-size: 12px;
+  }
+
+  .rin-hero-portrait {
+    width: min(100%, 310px);
+    max-width: 310px;
+  }
+
+  .rin-cut-btn {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+
+  .rin-sec-title {
+    font-size: clamp(40px, 13vw, 56px);
+  }
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <rect width="800" height="480" fill="#E8E8E4"/>
+  <path d="M0 120H800M0 240H800M0 360H800M200 0V480M400 0V480M600 0V480" stroke="#1C1A36" stroke-opacity="0.08"/>
+  <circle cx="400" cy="220" r="72" fill="#178F8A" fill-opacity="0.18" stroke="#178F8A" stroke-width="3"/>
+  <path d="M400 170C378 170 360 188 360 210C360 242 400 278 400 278C400 278 440 242 440 210C440 188 422 170 400 170ZM400 224C392 224 386 218 386 210C386 202 392 196 400 196C408 196 414 202 414 210C414 218 408 224 400 224Z" fill="#1C1A36"/>
+  <text x="400" y="346" text-anchor="middle" fill="#1C1A36" font-family="sans-serif" font-size="22" font-weight="700">TEMU KOPLING · LBS MAP</text>
+</svg>

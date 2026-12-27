@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <rect width="800" height="480" fill="#1C1A36"/>
+  <path d="M80 320Q200 260 320 310T560 290T720 320" stroke="#178F8A" stroke-width="6" fill="none"/>
+  <path d="M80 360Q200 310 320 350T560 330T720 360" stroke="#F2D300" stroke-width="3" stroke-opacity="0.7" fill="none"/>
+  <circle cx="400" cy="185" r="54" stroke="#F2D300" stroke-width="3"/>
+  <path d="M400 150V220M365 185H435" stroke="#178F8A" stroke-width="3"/>
+  <text x="400" y="420" text-anchor="middle" fill="#F4F4F2" font-family="sans-serif" font-size="22" font-weight="700">FLOOD DETECTION · IoT</text>
+</svg>

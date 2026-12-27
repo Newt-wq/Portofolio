@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <rect width="800" height="480" fill="#E8E8E4"/>
+  <rect x="120" y="72" width="560" height="336" rx="18" fill="#FFFFFF" stroke="#1C1A36" stroke-opacity="0.15" stroke-width="2"/>
+  <rect x="152" y="108" width="240" height="180" rx="12" fill="#178F8A" fill-opacity="0.16"/>
+  <rect x="416" y="108" width="232" height="28" rx="6" fill="#1C1A36"/>
+  <rect x="416" y="154" width="180" height="14" rx="6" fill="#1C1A36" fill-opacity="0.2"/>
+  <rect x="416" y="180" width="200" height="14" rx="6" fill="#1C1A36" fill-opacity="0.2"/>
+  <rect x="416" y="238" width="140" height="44" rx="10" fill="#178F8A"/>
+  <text x="400" y="362" text-anchor="middle" fill="#1C1A36" font-family="sans-serif" font-size="22" font-weight="700">VENUEEASY · UI/UX DESIGN</text>
+</svg>
