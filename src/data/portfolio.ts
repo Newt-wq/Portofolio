@@ -1,8 +1,18 @@
+export interface ExperiencePhoto {
+  src: string;
+  alt: string;
+  caption?: string;
+  fit?: "cover" | "contain";
+}
+
 export interface ExperienceEntry {
+  id: string;
   role: string;
   organization: string;
   period: string;
   description?: string;
+  tasks: string[];
+  photos: ExperiencePhoto[];
 }
 
 export interface OrganizationEntry {
@@ -45,7 +55,7 @@ export const portfolioData = {
   brand: "Ariel Dien",
   navbar: {
     links: [
-      { label: "About", href: "#about" },
+      { label: "About Me", href: "#about" },
       { label: "Achievements", href: "#achievements" },
       { label: "Experience", href: "#experience" },
       { label: "Skills", href: "#skills" },
@@ -68,16 +78,16 @@ export const portfolioData = {
       { icon: "layers" as const, text: "Web, Mobile & UI/UX" },
     ],
     rightInfo: [
-      { label: "Organisasi", value: "Kepala Divisi Digital DKM" },
+      { label: "Fokus", value: "Fullstack & Mobile Developer" },
       { label: "Proyek Unggulan", value: "Proyek Temu Kopling" },
     ],
     hint: "Gerakkan kursor / sentuh foto untuk efek cair",
   },
 
   about: {
-    sectionLabel: "01 / ABOUT",
-    heading: "ABOUT",
-    bio: "Mahasiswa S1 Teknik Informatika Universitas Paramadina dengan pengalaman dalam pengembangan website dan aplikasi mobile, UI/UX design, integrasi API, serta dukungan teknis perangkat komputer. Berpengalaman di proyek web, Flutter, IoT, dan Location-Based Service. Aktif di organisasi kampus bidang humas, teknologi, dan kreatif.",
+    sectionLabel: "01 / ABOUT ME",
+    heading: "ABOUT ME",
+    bio: "Saya merupakan mahasiswa S1 Teknik Informatika Universitas Paramadina yang tertarik pada pengembangan website, aplikasi mobile, serta dukungan teknis komputer. Berpengalaman mengerjakan proyek dengan Next.js dan Flutter, termasuk sistem berbasis IoT dan Location-Based Service (LBS), serta aktif dalam perakitan PC, upgrade komponen, perawatan perangkat, dan troubleshooting laptop maupun komputer.",
     educationTitle: "PENDIDIKAN",
     education: [
       {
@@ -180,34 +190,114 @@ export const portfolioData = {
   },
 
   experience: {
-    sectionLabel: "03 / EXPERIENCE",
-    heading: "EXPERIENCE",
+    sectionLabel: "03 / WORK EXPERIENCE",
+    heading: "WORK EXPERIENCE",
     timeline: [
       {
+        id: "freelance-technician",
         role: "Freelance Computer & Laptop Technician",
         organization: "Independen",
         period: "Sep 2026 - sekarang",
+        description:
+          "Perawatan, upgrade komponen, rakit PC, dan troubleshooting laptop maupun komputer.",
+        tasks: [
+          "Melakukan perawatan rutin laptop dan PC, termasuk cleaning debu dan penggantian thermal paste (repasting).",
+          "Membantu penggantian dan upgrade komponen hardware seperti baterai, kipas (fan), dan SSD.",
+          "Melakukan perakitan PC kustom sesuai kebutuhan kerja maupun kuliah pengguna.",
+          "Membantu diagnosa kerusakan, troubleshooting software/hardware, serta instalasi sistem operasi (OS).",
+        ],
+        photos: [
+          {
+            src: "/images/exp-tech-repaste.jpg",
+            alt: "Cleaning dan repasting motherboard laptop",
+            caption: "Cleaning kipas & penggantian thermal paste (repasting) prosesor laptop",
+          },
+          {
+            src: "/images/exp-tech-ram.jpg",
+            alt: "Upgrade RAM Samsung DDR4 laptop",
+            caption: "Pengecekan & upgrade modul RAM Samsung 8GB DDR4",
+          },
+          {
+            src: "/images/exp-tech-battery.jpg",
+            alt: "Penggantian baterai dan perawatan laptop",
+            caption: "Penggantian baterai & pembersihan komponen internal laptop",
+          },
+        ],
       },
       {
+        id: "co-trainer-rss",
         role: "Co Trainer",
         organization: "CV Rizky Sukses Sejahtera",
         period: "Agu 2026",
         description:
-          "Setup alat barrel cleaner dan mendampingi pelatihan klien.",
+          "Setup alat barrel cleaner di PT Pindad, Bandung dan mendampingi pelatihan peserta.",
+        tasks: [
+          "Membantu teknisi dalam persiapan dan pemasangan alat Barrel Cleaner di PT Pindad, Bandung.",
+          "Mendukung pelaksanaan pelatihan operasional alat, mulai dari persiapan perlengkapan hingga pendampingan praktik peserta.",
+          "Membantu administrasi dan pencatatan kehadiran peserta pelatihan.",
+        ],
+        photos: [
+          {
+            src: "/images/exp-placeholder.svg",
+            alt: "Dokumentasi Co Trainer CV Rizky Sukses Sejahtera",
+            caption: "Placeholder — kirim foto dokumentasi pelatihan kamu untuk ditampilkan di sini",
+          },
+        ],
       },
       {
+        id: "intern-mzm-tour",
         role: "Magang Web Developer",
         organization: "MZM Tour",
         period: "Feb - Apr 2026",
         description:
-          "Membangun website perusahaan dari awal, maintenance, perbaikan bug, optimasi performa.",
+          "Membangun website perusahaan dari awal, maintenance, dan optimasi performa.",
+        tasks: [
+          "Mengembangkan website perusahaan travel Umroh & Haji dari awal hingga siap digunakan.",
+          "Melakukan pemeliharaan (maintenance) dan perbaikan bug pada website.",
+          "Mengoptimalkan performa tampilan desktop maupun mobile agar berjalan lancar.",
+          "Bekerja sama dengan tim dalam pengembangan fitur sesuai kebutuhan bisnis.",
+        ],
+        photos: [
+          {
+            src: "/images/exp-mzm-cert.jpg",
+            alt: "Sertifikat Kompetensi Magang MZM Tour",
+            caption:
+              "Sertifikat Kompetensi Magang — PT. Aliya Zaini Berkah Wisata (MZM Tour), 12 Feb – 17 Apr 2026",
+            fit: "contain",
+          },
+          {
+            src: "/images/exp-mzm-web.jpg",
+            alt: "Tampilan website MZM Tour",
+            caption: "Halaman utama website travel Umroh & Haji MZM Tour",
+            fit: "contain",
+          },
+          {
+            src: "/images/exp-mzm-team.jpg",
+            alt: "Dokumentasi bersama tim MZM Tour",
+            caption: "Kebersamaan bersama tim selama program magang di MZM Tour",
+            fit: "cover",
+          },
+        ],
       },
       {
+        id: "freelance-data-entry",
         role: "Freelance Data Entry",
         organization: "Kumu Ground",
         period: "Jan 2025 - Jul 2026",
         description:
-          "Input dan verifikasi data transaksi dengan Excel.",
+          "Input, pengolahan, dan verifikasi data transaksi bulanan dengan Excel.",
+        tasks: [
+          "Melakukan input dan pengelolaan data struk transaksi bulanan menggunakan Microsoft Excel.",
+          "Mengolah data secara terstruktur untuk menjaga akurasi dan konsistensi laporan.",
+          "Melakukan pengecekan ulang (verifikasi) guna meminimalkan kesalahan input data.",
+        ],
+        photos: [
+          {
+            src: "/images/exp-placeholder.svg",
+            alt: "Dokumentasi Freelance Data Entry Kumu Ground",
+            caption: "Placeholder — kirim foto dokumentasi pekerjaan kamu untuk ditampilkan di sini",
+          },
+        ],
       },
     ] satisfies ExperienceEntry[],
     organizationTitle: "Organisasi — DKM Universitas Paramadina",
@@ -401,8 +491,8 @@ export const portfolioData = {
       },
       {
         label: "Instagram",
-        href: "https://instagram.com/",
-        handle: "@arieldien",
+        href: "https://instagram.com/dienariel",
+        handle: "@dienariel",
       },
       {
         label: "GitHub",

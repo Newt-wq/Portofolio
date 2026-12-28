@@ -16,6 +16,7 @@ import {
 import {
   portfolioData,
   type CertificationEntry,
+  type ExperienceEntry,
   type ProjectEntry,
   type SkillColumn,
 } from "@/data/portfolio";
@@ -44,6 +45,8 @@ export default function PortfolioContent() {
   const [selectedCert, setSelectedCert] = useState<CertificationEntry | null>(
     null
   );
+  const [selectedExp, setSelectedExp] = useState<ExperienceEntry | null>(null);
+  const [expPhotoIdx, setExpPhotoIdx] = useState(0);
   const [certIndex, setCertIndex] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [contactForm, setContactForm] = useState({
@@ -51,20 +54,50 @@ export default function PortfolioContent() {
     email: "",
     message: "",
   });
-  const [formSent, setFormSent] = useState(false);
+  const [formStatus, setFormStatus] = useState<
+    "idle" | "sending" | "sent" | "error"
+  >("idle");
+  const [formError, setFormError] = useState("");
 
-  const handleContactSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleContactSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const subject = encodeURIComponent(
-      `Portfolio Inquiry from ${contactForm.name || "Visitor"}`
-    );
-    const body = encodeURIComponent(
-      `Nama: ${contactForm.name}\nEmail: ${contactForm.email}\n\nPesan:\n${contactForm.message}`
-    );
-    window.location.href = `mailto:${portfolioData.contact.email}?subject=${subject}&body=${body}`;
-    setFormSent(true);
-    setContactForm({ name: "", email: "", message: "" });
-    setTimeout(() => setFormSent(false), 4000);
+    if (formStatus === "sending") return;
+    setFormStatus("sending");
+    setFormError("");
+
+    try {
+      const res = await fetch(
+        `https://formsubmit.co/ajax/${portfolioData.contact.email}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: contactForm.name,
+            email: contactForm.email,
+            message: contactForm.message,
+            _subject: `Pesan Portofolio dari ${contactForm.name || "Pengunjung"}`,
+            _template: "table",
+            _captcha: "false",
+          }),
+        }
+      );
+
+      if (!res.ok) {
+        throw new Error("Gagal mengirim pesan. Silakan coba lagi.");
+      }
+
+      setFormStatus("sent");
+      setContactForm({ name: "", email: "", message: "" });
+      window.setTimeout(() => setFormStatus("idle"), 5000);
+    } catch {
+      setFormStatus("error");
+      setFormError(
+        `Koneksi gagal. Kamu bisa kirim langsung ke ${portfolioData.contact.email}.`
+      );
+    }
   };
 
   const certs = portfolioData.about.certifications;
@@ -355,7 +388,7 @@ export default function PortfolioContent() {
         </div>
       </section>
 
-      {/* 3. EXPERIENCE (Timeline + Organisasi) */}
+      {/* 3. EXPERIENCE (Clean Centered Alternating Timeline Track) */}
       <section id="experience" className="rin-section">
         <div data-reveal>
           <div className="rin-sec-head">
@@ -367,45 +400,149 @@ export default function PortfolioContent() {
             </p>
           </div>
 
-          <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
-            <div className="relative space-y-8 border-l border-[#0b102624] pl-7">
-              {portfolioData.experience.timeline.map((item) => (
-                <div
-                  key={`${item.role}-${item.organization}`}
-                  className="relative"
-                >
-                  <span className="absolute -left-[33px] top-1.5 h-3 w-3 rounded-full border-2 border-[#eef3f4] bg-[#0a7a8c]" />
-                  <p className="rin-hud-label">{item.period}</p>
-                  <h3 className="mt-1 text-lg font-semibold text-[#0b1026]">
-                    {item.role}
-                  </h3>
-                  <p className="text-sm font-medium text-[#4b5575]">
-                    {item.organization}
-                  </p>
-                  {item.description && (
-                    <p className="mt-2 text-[15px] leading-relaxed text-[#4b5575]">
-                      {item.description}
-                    </p>
-                  )}
-                </div>
-              ))}
-            </div>
+          <div
+            data-timeline
+            className="relative mx-auto max-w-5xl overflow-x-clip py-3"
+          >
+            {/* Base vertical track (pixel-centered left on mobile, centered on desktop) */}
+            <div
+              aria-hidden="true"
+              className="absolute bottom-2 left-[18px] top-3 w-[1.5px] -translate-x-1/2 bg-[#0b10261a] md:left-1/2 md:top-2"
+            />
+            {/* Animated teal->gold progress line drawn on scroll */}
+            <div
+              data-timeline-line
+              aria-hidden="true"
+              className="absolute bottom-2 left-[18px] top-3 w-[1.5px] origin-top -translate-x-1/2 scale-y-0 bg-gradient-to-b from-[#0a7a8c] via-[#0a7a8c] to-[#ffd43b] md:left-1/2 md:top-2"
+            />
 
-            <div className="rin-hud-card self-start">
-              <p className="rin-hud-label">Organisasi</p>
-              <h3 className="cond mt-2 text-[32px] text-[#0b1026]">
-                {portfolioData.experience.organizationTitle}
-              </h3>
-              <div className="mt-5 divide-y divide-[#0b102624]">
-                {portfolioData.experience.organizationRoles.map((org) => (
-                  <div key={org.role} className="py-4 first:pt-0 last:pb-0">
-                    <h4 className="text-sm font-semibold text-[#0b1026]">
-                      {org.role}
-                    </h4>
-                    <p className="mt-1 text-sm text-[#4b5575]">{org.detail}</p>
-                  </div>
-                ))}
-              </div>
+            <div className="space-y-8 md:space-y-12">
+              {portfolioData.experience.timeline.map((item, idx) => {
+                const isLeft = idx % 2 === 0;
+                const isLast = idx === portfolioData.experience.timeline.length - 1;
+                return (
+                  <article
+                    key={item.id}
+                    data-exp-item
+                    data-exp-side={isLeft ? "left" : "right"}
+                    className="group relative grid items-center pl-11 sm:pl-12 md:grid-cols-2 md:gap-12 md:pl-0"
+                  >
+                    {/* Centered milestone dot (exact same coordinate system as track line) */}
+                    <span
+                      data-exp-dot
+                      aria-hidden="true"
+                      className="absolute left-[18px] top-[2px] z-10 grid h-4 w-4 -translate-x-1/2 place-items-center rounded-full border-2 border-[#0b102633] bg-[#eef3f4] md:left-1/2 md:top-1/2 md:-translate-y-1/2"
+                    >
+                      <span
+                        data-exp-dot-core
+                        className="h-1.5 w-1.5 rounded-full bg-[#0b102633]"
+                      />
+                    </span>
+
+                    {/* Left column: content on even rows, subtle period label on odd rows (desktop) */}
+                    <div
+                      className={
+                        isLeft
+                          ? "md:pr-4 md:text-right"
+                          : "hidden md:block md:pr-6 md:text-right"
+                      }
+                    >
+                      {isLeft ? (
+                        <div
+                          className={`inline-block w-full max-w-md transition-transform duration-300 md:group-hover:-translate-x-1 ${
+                            isLast
+                              ? "pb-0"
+                              : "border-b border-[#0b102614] pb-7 md:border-b-0 md:pb-0"
+                          }`}
+                        >
+                          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0a7a8c]">
+                            {item.period}
+                          </p>
+                          <h3 className="cond mt-1.5 text-[clamp(24px,2.8vw,36px)] leading-[0.95] text-[#0b1026]">
+                            {item.role}
+                          </h3>
+                          <p className="mt-1 text-xs font-semibold uppercase tracking-[0.08em] text-[#4b5575]">
+                            {item.organization}
+                          </p>
+                          {item.description && (
+                            <p className="mt-2.5 text-[14px] leading-relaxed text-[#4b5575]">
+                              {item.description}
+                            </p>
+                          )}
+                          <div className="mt-4 flex justify-start md:justify-end">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setSelectedExp(item);
+                                setExpPhotoIdx(0);
+                              }}
+                              className="inline-flex items-center gap-1.5 border-b border-[#0a7a8c] pb-0.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#0a7a8c] transition-colors hover:border-[#0b1026] hover:text-[#0b1026]"
+                            >
+                              Details
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#4b5575]/80">
+                          {item.period}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Right column: subtle period label on even rows, content on odd rows (desktop) */}
+                    <div
+                      className={
+                        !isLeft
+                          ? "md:pl-4 md:text-left"
+                          : "hidden md:block md:pl-6 md:text-left"
+                      }
+                    >
+                      {!isLeft ? (
+                        <div
+                          className={`inline-block w-full max-w-md transition-transform duration-300 md:group-hover:translate-x-1 ${
+                            isLast
+                              ? "pb-0"
+                              : "border-b border-[#0b102614] pb-7 md:border-b-0 md:pb-0"
+                          }`}
+                        >
+                          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0a7a8c]">
+                            {item.period}
+                          </p>
+                          <h3 className="cond mt-1.5 text-[clamp(24px,2.8vw,36px)] leading-[0.95] text-[#0b1026]">
+                            {item.role}
+                          </h3>
+                          <p className="mt-1 text-xs font-semibold uppercase tracking-[0.08em] text-[#4b5575]">
+                            {item.organization}
+                          </p>
+                          {item.description && (
+                            <p className="mt-2.5 text-[14px] leading-relaxed text-[#4b5575]">
+                              {item.description}
+                            </p>
+                          )}
+                          <div className="mt-4 flex justify-start">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setSelectedExp(item);
+                                setExpPhotoIdx(0);
+                              }}
+                              className="inline-flex items-center gap-1.5 border-b border-[#0a7a8c] pb-0.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#0a7a8c] transition-colors hover:border-[#0b1026] hover:text-[#0b1026]"
+                            >
+                              Details
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#4b5575]/80">
+                          {item.period}
+                        </p>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -621,16 +758,27 @@ export default function PortfolioContent() {
               <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                 <button
                   type="submit"
-                  className="rin-cut-btn"
+                  disabled={formStatus === "sending"}
+                  className={`rin-cut-btn ${
+                    formStatus === "sent" ? "btn-spring-pop" : ""
+                  } disabled:cursor-wait disabled:opacity-70`}
                   style={{
-                    background: "#0a7a8c",
+                    background: formStatus === "sent" ? "#0d96ab" : "#0a7a8c",
                     color: "#fff",
-                    borderColor: "#0a7a8c",
+                    borderColor: formStatus === "sent" ? "#0d96ab" : "#0a7a8c",
                     padding: "12px 22px",
                   }}
                 >
-                  Kirim Pesan
-                  <ArrowUpRight className="h-4 w-4" />
+                  {formStatus === "sending"
+                    ? "Mengirim..."
+                    : formStatus === "sent"
+                      ? "Terkirim"
+                      : "Kirim Pesan"}
+                  {formStatus === "sent" ? (
+                    <Check className="h-4 w-4 text-[#ffd43b]" />
+                  ) : (
+                    <ArrowUpRight className="h-4 w-4" />
+                  )}
                 </button>
 
                 <div className="flex items-center gap-2">
@@ -709,11 +857,14 @@ export default function PortfolioContent() {
                 </div>
               </div>
 
-              {formSent && (
+              {formStatus === "sent" && (
                 <p className="text-xs font-medium text-[#ffd43b]">
-                  Membuka aplikasi email untuk mengirim pesan ke{" "}
-                  {portfolioData.contact.email}...
+                  Pesan berhasil terkirim ke {portfolioData.contact.email}.
+                  Terima kasih!
                 </p>
+              )}
+              {formStatus === "error" && (
+                <p className="text-xs font-medium text-red-300">{formError}</p>
               )}
             </form>
           </div>
@@ -726,6 +877,156 @@ export default function PortfolioContent() {
           <span>Jakarta Selatan · Indonesia</span>
         </div>
       </footer>
+
+      {/* Experience Detail Modal */}
+      {selectedExp && (
+        <div
+          className="fixed inset-0 z-[300] grid place-items-center bg-[#0b1026eb] p-4"
+          onClick={() => setSelectedExp(null)}
+        >
+          <div
+            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto bg-[#eef3f4] p-6 text-[#0b1026]"
+            style={{ clipPath: "var(--cut-lg)" }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="rin-hud-label">
+                  {selectedExp.period} · {selectedExp.organization}
+                </p>
+                <h3 className="cond mt-1 text-3xl text-[#0b1026] sm:text-4xl">
+                  {selectedExp.role}
+                </h3>
+              </div>
+              <button
+                type="button"
+                aria-label="Tutup detail pengalaman"
+                onClick={() => setSelectedExp(null)}
+                className="shrink-0 border border-[#0b102640] p-2 text-[#0b1026] hover:bg-[#0b1026] hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* Tap-to-Cycle Stacked Sheet Photo Deck */}
+            {selectedExp.photos.length > 0 && (
+              <div className="mt-5">
+                <div className="relative mx-auto w-full px-1 py-2">
+                  <div
+                    role={selectedExp.photos.length > 1 ? "button" : undefined}
+                    tabIndex={selectedExp.photos.length > 1 ? 0 : undefined}
+                    onClick={() => {
+                      if (selectedExp.photos.length > 1) {
+                        setExpPhotoIdx(
+                          (prev) => (prev + 1) % selectedExp.photos.length
+                        );
+                      }
+                    }}
+                    onKeyDown={(e) => {
+                      if (
+                        selectedExp.photos.length > 1 &&
+                        (e.key === "Enter" || e.key === " ")
+                      ) {
+                        e.preventDefault();
+                        setExpPhotoIdx(
+                          (prev) => (prev + 1) % selectedExp.photos.length
+                        );
+                      }
+                    }}
+                    aria-label="Tap untuk mengganti lembaran foto berikutnya"
+                    className={`relative aspect-[16/10] w-full select-none focus:outline-none ${
+                      selectedExp.photos.length > 1 ? "cursor-pointer" : ""
+                    }`}
+                  >
+                    {selectedExp.photos.map((photo, idx) => {
+                      const total = selectedExp.photos.length;
+                      const offset = (idx - expPhotoIdx + total) % total;
+                      const isFront = offset === 0;
+                      const rotations = [0, 2.2, -2.0, 3.6];
+                      const rot = rotations[offset % rotations.length];
+                      const translateX = offset * 7;
+                      const translateY = offset * 5;
+                      const scale = 1 - offset * 0.032;
+                      const opacity = Math.max(0.45, 1 - offset * 0.16);
+
+                      return (
+                        <div
+                          key={`${photo.src}-${idx}`}
+                          style={{
+                            zIndex: total - offset,
+                            transform: `translate3d(${translateX}px, ${translateY}px, 0) rotate(${rot}deg) scale(${scale})`,
+                            opacity,
+                            transition:
+                              "transform 500ms cubic-bezier(0.22, 1, 0.36, 1), opacity 400ms ease",
+                          }}
+                          className={`absolute inset-0 overflow-hidden rounded-lg border bg-white p-1 shadow-[0_18px_38px_-16px_rgba(11,16,38,0.35)] ${
+                            isFront
+                              ? "border-[#0a7a8c]/60"
+                              : "border-[#0b10261f]"
+                          }`}
+                        >
+                          <img
+                            src={photo.src}
+                            alt={photo.alt}
+                            draggable={false}
+                            className={`h-full w-full rounded-[5px] ${
+                              photo.fit === "contain"
+                                ? "bg-white object-contain p-1"
+                                : "object-cover object-center"
+                            }`}
+                          />
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-xs text-[#4b5575]">
+                    {selectedExp.photos[expPhotoIdx]?.caption || ""}
+                  </p>
+                  {selectedExp.photos.length > 1 && (
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#0a7a8c]">
+                        Tap foto · 0{expPhotoIdx + 1}/0
+                        {selectedExp.photos.length}
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        {selectedExp.photos.map((photo, idx) => (
+                          <button
+                            key={`${photo.src}-dot-${idx}`}
+                            type="button"
+                            aria-label={`Foto ${idx + 1}`}
+                            onClick={() => setExpPhotoIdx(idx)}
+                            className={`h-1.5 rounded-full transition-all duration-300 ${
+                              idx === expPhotoIdx
+                                ? "w-5 bg-[#0a7a8c]"
+                                : "w-1.5 bg-[#0b102633] hover:bg-[#0a7a8c80]"
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* What I Did */}
+            <div className="mt-5 border-t border-[#0b10261f] pt-4">
+              <p className="rin-hud-label">YANG DIKERJAKAN</p>
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#4b5575]">
+                {selectedExp.tasks.map((task) => (
+                  <li key={task} className="flex items-start gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0a7a8c]" />
+                    <span>{task}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Certification Detail Modal */}
       {selectedCert && (

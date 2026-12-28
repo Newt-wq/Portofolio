@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <rect width="800" height="480" fill="#1C1A36"/>
+  <rect x="24" y="24" width="752" height="432" rx="14" stroke="#FFD43B" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="8 8"/>
+  <circle cx="400" cy="212" r="56" fill="#0A7A8C" fill-opacity="0.22" stroke="#0A7A8C" stroke-width="2.5"/>
+  <rect x="374" y="196" width="52" height="36" rx="6" stroke="#EEF3F4" stroke-width="3"/>
+  <circle cx="400" cy="214" r="9" stroke="#FFD43B" stroke-width="3"/>
+  <path d="M388 196L393 188H407L412 196" stroke="#EEF3F4" stroke-width="3" stroke-linejoin="round"/>
+  <text x="400" y="316" text-anchor="middle" fill="#EEF3F4" font-family="system-ui, sans-serif" font-size="20" font-weight="700">FOTO DOKUMENTASI (PLACEHOLDER)</text>
+  <text x="400" y="348" text-anchor="middle" fill="#AAB3CF" font-family="monospace" font-size="13">Tambahkan foto di public/images/ lalu update src/data/portfolio.ts</text>
+</svg>

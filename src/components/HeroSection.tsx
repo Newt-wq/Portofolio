@@ -4,6 +4,8 @@ import { useMemo, useState } from "react";
 import {
   ArrowLeftRight,
   ArrowUpRight,
+  Check,
+  Download,
   GraduationCap,
   Layers,
   MapPin,
@@ -55,7 +57,13 @@ function HeroIcon({ name }: { name: "mapPin" | "graduationCap" | "layers" }) {
 
 export default function HeroSection() {
   const [showAura, setShowAura] = useState(false);
+  const [cvState, setCvState] = useState<"idle" | "downloaded">("idle");
   const contourPaths = useMemo(() => buildContourPaths(), []);
+
+  const handleDownloadCv = () => {
+    setCvState("downloaded");
+    window.setTimeout(() => setCvState("idle"), 1800);
+  };
 
   return (
     <section className="rin-hero">
@@ -153,7 +161,7 @@ export default function HeroSection() {
       <LanyardCard
         name="M. ARIEL DIEN"
         role="FULLSTACK // MOBILE DEV"
-        focus="NEXT.JS · FLUTTER"
+        focus="UNIV. PARAMADINA"
         org="FULLSTACK & MOBILE"
         location="JAKARTA SELATAN"
         photoSrc={portfolioData.hero.normalImage}
@@ -193,7 +201,27 @@ export default function HeroSection() {
 
         <div className="hidden lg:block" />
 
-        <div className="justify-self-end">
+        <div className="flex flex-wrap items-center gap-2.5 justify-self-end">
+          <a
+            href="/CV-Muhammad-Ariel-Dien.pdf"
+            download="CV-Muhammad-Ariel-Dien.pdf"
+            onClick={handleDownloadCv}
+            className={`rin-cut-btn ${
+              cvState === "downloaded" ? "btn-spring-pop" : ""
+            }`}
+            style={{
+              background: cvState === "downloaded" ? "#0a7a8c" : "#0b1026",
+              borderColor: cvState === "downloaded" ? "#0a7a8c" : "#0b1026",
+              color: "#eef3f4",
+            }}
+          >
+            {cvState === "downloaded" ? "CV SAVED" : "DOWNLOAD CV"}
+            {cvState === "downloaded" ? (
+              <Check className="h-3.5 w-3.5 text-[#ffd43b]" />
+            ) : (
+              <Download className="h-3.5 w-3.5" />
+            )}
+          </a>
           <a href="#projects" className="rin-cut-btn">
             VIEW PROJECTS
             <ArrowUpRight className="h-3.5 w-3.5" />

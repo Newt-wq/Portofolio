@@ -16,7 +16,7 @@ export default function LanyardCard({
   name = "M. ARIEL DIEN",
   role = "WEB, MOBILE // UI/UX",
   focus = "WEB & FLUTTER",
-  org = "DKM PARAMADINA",
+  org = "FULLSTACK & MOBILE",
   location = "JAKARTA SELATAN",
   photoSrc = "/images/foto-normal.png",
   year = "2026",
@@ -256,8 +256,18 @@ export default function LanyardCard({
               <div className="lanyard-card">
                 <div className="lanyard-card-top">
                   <div>
-                    <p className="lanyard-card-title cond">DEVELOPER</p>
-                    <p className="lanyard-card-title cond">CARD</p>
+                    <p
+                      className="lanyard-card-title cond"
+                      style={{ fontSize: "23px" }}
+                    >
+                      TEKNIK
+                    </p>
+                    <p
+                      className="lanyard-card-title cond"
+                      style={{ fontSize: "23px" }}
+                    >
+                      INFORMATIKA
+                    </p>
                   </div>
                   <span className="lanyard-card-year">{year}</span>
                 </div>
@@ -269,24 +279,24 @@ export default function LanyardCard({
                 </div>
 
                 <dl className="lanyard-card-info">
-                <div>
-                  <dt>NAME</dt>
-                  <dd>{name}</dd>
-                </div>
-                <div>
-                  <dt>ROLE</dt>
-                  <dd>{org}</dd>
-                </div>
-                <div>
-                  <dt>STACK</dt>
-                  <dd>{focus}</dd>
-                </div>
-                <div>
-                  <dt>LOC</dt>
-                  <dd>{location}</dd>
-                </div>
-              </dl>
-            </div>
+                  <div>
+                    <dt>NAME</dt>
+                    <dd>{name}</dd>
+                  </div>
+                  <div>
+                    <dt>ROLE</dt>
+                    <dd>{org}</dd>
+                  </div>
+                  <div>
+                    <dt>CAMPUS</dt>
+                    <dd>{focus}</dd>
+                  </div>
+                  <div>
+                    <dt>LOC</dt>
+                    <dd>{location}</dd>
+                  </div>
+                </dl>
+              </div>
           </div>
 
           {/* BACK FACE — entire frosted PVC sleeve + sleek dark slate card */}
@@ -303,12 +313,6 @@ export default function LanyardCard({
               </p>
               <div className="my-2 h-[1.5px] w-10 bg-white/30" />
               <dl className="space-y-1.5 text-[8px]">
-                <div className="border-t border-white/10 pt-1.5">
-                  <dt className="tracking-wider text-slate-400">STACK</dt>
-                  <dd className="font-semibold text-slate-100">
-                    Next.js · Flutter · Supabase
-                  </dd>
-                </div>
                 <div className="border-t border-white/10 pt-1.5">
                   <dt className="tracking-wider text-slate-400">ACHIEVEMENT</dt>
                   <dd className="font-semibold text-slate-100">

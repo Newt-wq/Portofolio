@@ -27,6 +27,7 @@ declare module "lucide-react" {
   export const Copy: LucideIcon;
   export const Cpu: LucideIcon;
   export const Database: LucideIcon;
+  export const Download: LucideIcon;
   export const Fan: LucideIcon;
   export const Film: LucideIcon;
   export const Filter: LucideIcon;

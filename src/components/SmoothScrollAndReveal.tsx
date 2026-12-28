@@ -46,6 +46,79 @@ export default function SmoothScrollAndReveal({
           }
         );
       });
+
+      const timeline = document.querySelector<HTMLElement>("[data-timeline]");
+      const timelineLine = document.querySelector<HTMLElement>(
+        "[data-timeline-line]"
+      );
+      if (timeline && timelineLine) {
+        gsap.fromTo(
+          timelineLine,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: timeline,
+              start: "top 75%",
+              end: "bottom 65%",
+              scrub: 0.6,
+            },
+          }
+        );
+
+        const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+        const expItems = gsap.utils.toArray<HTMLElement>("[data-exp-item]");
+        expItems.forEach((item) => {
+          const isLeft = item.dataset.expSide === "left";
+          const startX = isDesktop ? (isLeft ? -28 : 28) : 14;
+          gsap.fromTo(
+            item,
+            { opacity: 0, x: startX, y: 18 },
+            {
+              opacity: 1,
+              x: 0,
+              y: 0,
+              duration: 0.65,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: item,
+                start: "top 82%",
+                end: "top 25%",
+                toggleActions: "play none none reverse",
+              },
+            }
+          );
+
+          const dot = item.querySelector<HTMLElement>("[data-exp-dot]");
+          const dotCore =
+            item.querySelector<HTMLElement>("[data-exp-dot-core]");
+          if (dot && dotCore) {
+            gsap.to(dot, {
+              scale: 1.28,
+              backgroundColor: "#0a7a8c",
+              borderColor: "#ffd43b",
+              boxShadow: "0 0 0 6px rgba(255, 212, 59, 0.25)",
+              duration: 0.35,
+              ease: "back.out(2)",
+              scrollTrigger: {
+                trigger: dot,
+                start: "center 70%",
+                toggleActions: "play none none reverse",
+              },
+            });
+            gsap.to(dotCore, {
+              backgroundColor: "#ffd43b",
+              duration: 0.3,
+              scrollTrigger: {
+                trigger: dot,
+                start: "center 70%",
+                toggleActions: "play none none reverse",
+              },
+            });
+          }
+        });
+      }
     });
 
     return () => {
