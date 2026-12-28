@@ -7,9 +7,36 @@ import { portfolioData } from "@/data/portfolio";
 export default function CapsuleNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeHref, setActiveHref] = useState<string>("");
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 40);
+    const sectionIds = [
+      ...portfolioData.navbar.links.map((l) => l.href),
+      portfolioData.navbar.cta.href,
+    ];
+
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 40);
+
+      if (window.scrollY < 180) {
+        setActiveHref("");
+        return;
+      }
+
+      const probeY = window.innerHeight * 0.42;
+      let current = "";
+      for (const id of sectionIds) {
+        const el = document.querySelector<HTMLElement>(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom >= probeY) {
+          current = id;
+          break;
+        }
+      }
+      if (current) setActiveHref(current);
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -18,17 +45,34 @@ export default function CapsuleNavbar() {
   return (
     <>
       <header className={`rin-nav ${isScrolled ? "is-scrolled" : ""}`}>
-        <a href="#" className="rin-nav-brand">
+        <a
+          href="#"
+          onClick={() => setActiveHref("")}
+          className="rin-nav-brand"
+        >
           {portfolioData.brand}
         </a>
 
         <nav className="hidden md:flex">
           <ul className="rin-nav-links">
-            {portfolioData.navbar.links.map((link) => (
-              <li key={link.href}>
-                <a href={link.href}>{link.label}</a>
-              </li>
-            ))}
+            {portfolioData.navbar.links.map((link) => {
+              const isActive = activeHref === link.href;
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    onClick={() => setActiveHref(link.href)}
+                    className={
+                      isActive
+                        ? "bg-[#0b102612] font-semibold text-[#0b1026]"
+                        : ""
+                    }
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 

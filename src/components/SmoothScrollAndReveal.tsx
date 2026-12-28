@@ -27,6 +27,61 @@ export default function SmoothScrollAndReveal({
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    // Smooth animated scroll for all in-page anchor links (navbar, brand, CTA)
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const link = target?.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!link) return;
+
+      const href = link.getAttribute("href");
+      if (!href) return;
+
+      // Back to top
+      if (href === "#" || href === "#top") {
+        e.preventDefault();
+        lenis.scrollTo(0, {
+          duration: 1.15,
+          easing: (t) => 1 - Math.pow(1 - t, 4),
+        });
+        window.history.replaceState(null, "", window.location.pathname);
+        return;
+      }
+
+      const section = document.querySelector<HTMLElement>(href);
+      if (!section) return;
+
+      e.preventDefault();
+      const styles = window.getComputedStyle(section);
+      const padTop = parseFloat(styles.paddingTop) || 0;
+      const padBottom = parseFloat(styles.paddingBottom) || 0;
+      const rect = section.getBoundingClientRect();
+      const sectionTop = rect.top + window.scrollY;
+      const contentTop = sectionTop + padTop;
+      const contentHeight = Math.max(0, section.offsetHeight - padTop - padBottom);
+      const vh = window.innerHeight;
+      const navSafeTop = 96; // breathing room below floating capsule navbar
+
+      let destination: number;
+      if (contentHeight <= vh - navSafeTop - 40) {
+        // Center the section's visual content vertically in the viewport
+        const centeredTop = contentTop - (vh - contentHeight) / 2;
+        destination = Math.min(centeredTop, contentTop - navSafeTop);
+      } else {
+        // Tall section: align heading cleanly right below the floating navbar
+        destination = contentTop - navSafeTop;
+      }
+
+      destination = Math.max(0, destination);
+
+      lenis.scrollTo(destination, {
+        duration: 1.15,
+        easing: (t) => 1 - Math.pow(1 - t, 4),
+      });
+      window.history.replaceState(null, "", href);
+    };
+
+    document.addEventListener("click", handleAnchorClick);
+
     const ctx = gsap.context(() => {
       const elements = gsap.utils.toArray<HTMLElement>("[data-reveal]");
       elements.forEach((el) => {
@@ -122,6 +177,7 @@ export default function SmoothScrollAndReveal({
     });
 
     return () => {
+      document.removeEventListener("click", handleAnchorClick);
       ctx.revert();
       gsap.ticker.remove(tick);
       lenis.destroy();
